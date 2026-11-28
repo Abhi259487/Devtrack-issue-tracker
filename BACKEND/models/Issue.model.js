@@ -29,13 +29,8 @@ const issueSchema = new mongoose.Schema({
         ref: 'Project',
         required: true
 
-    },
-
-    userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
     }
+
 }, {timestamps: true});
 
 const Issue = mongoose.model("Issue", issueSchema);

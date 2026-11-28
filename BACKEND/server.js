@@ -5,6 +5,7 @@ import express from "express";
 import connectDB from "./config/DB.js";
 import authRoutes from "./routes/auth.route.js";
 import projectRoutes from "./routes/project.route.js";
+import issueRoutes from "./routes/issue.route.js"
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -15,7 +16,8 @@ app.get("/", (req, res) => {
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
-app.use("/api/auth/projects", projectRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/issues", issueRoutes);
 
 
 await connectDB();
