@@ -73,6 +73,27 @@ const getIssueById = async (req, res) => {
   }
 };
 
+const getIssuesByProjectId = async (req, res) => {
+     try{
+      const {projectId} = req.params;
+      const project = await Project.findById(projectId);
+      if(!project){
+        return res.status(404).json({message: 'No project found'});
+      }
+      if(!project.userId.equals(req.user._id)){
+        return res.status(403).json({message: 'You are unauthorized'});
+      }
+      const issues = await Issue.find({projectId: projectId});
+      if(issues.length === 0){
+        return res.status(200).json({message: 'No issues yet', issues: []});
+      }
+      res.status(200).json({message: 'Issues fetched succesfully', issues});
+     }
+     catch(error){
+      res.status(500).json({message: 'Error fetching issues', error: error.message});
+     }
+    }
+
 const updateIssue = async (req, res) => {
   try {
     const { issueId } = req.params;
@@ -132,4 +153,4 @@ const deleteIssue = async (req, res) => {
   }
 };
 
-export { createIssue, getAllIssues, getIssueById, updateIssue, deleteIssue };
+export { createIssue, getAllIssues, getIssueById, updateIssue, deleteIssue, getIssuesByProjectId };

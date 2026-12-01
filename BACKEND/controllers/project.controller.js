@@ -1,3 +1,4 @@
+import Issue from '../models/Issue.model.js';
 import Project from '../models/Project.model.js';
 
 
@@ -61,11 +62,14 @@ const updateProject = async (req, res) => {
 const deleteProject = async (req, res) => {
   try{
     const {id} = req.params;
-    const project = await Project.findOneAndDelete({_id: id, userId: req.user._id});
+    const project = await Project.findOne({_id: id, userId: req.user._id});
     if(!project){
       return res.status(404).json({message: 'Project not found'});
     }
-    res.status(200).json({message: 'Project deleted succesfully', project});
+    const deleteIssues = await Issue.deleteMany({projectId: id});
+    const dltProject = await project.deleteOne({_id: id});
+
+    res.status(200).json({message: 'Project and issues deleted succesfully', dltProject, deleteIssues});
   }
   catch(error){
     res.status(500).json({message: 'Error deleting project', error: error.message});
