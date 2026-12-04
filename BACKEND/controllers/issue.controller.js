@@ -34,6 +34,7 @@ const createIssue = async (req, res) => {
 const getAllIssues = async (req, res) => {
   try {
     const userId = req.user._id;
+    const {name} = req.query;
     const projects = await Project.find({ userId });
     if (projects.length === 0) {
       return res.status(404).json({ message: "No project found" });
@@ -45,7 +46,8 @@ const getAllIssues = async (req, res) => {
     if (issues.length === 0) {
       return res.status(200).json({ message: "No issues yet", issues: [] });
     }
-    res.status(200).json({ message: "Issues fetched succesfully", issues });
+    const searchIssues = await Issue.find({projectId: {$in: projectIds}, name: {$regex: name, $options: 'i'}});
+    res.status(200).json({ message: "Issues fetched succesfully", issues, searchIssues });
   } catch (error) {
     res
       .status(500)
